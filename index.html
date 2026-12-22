@@ -94,15 +94,12 @@
 <script>
 // Product families, shown in this order. Add a family here to add a new group.
 var FAMILIES = [
-  { id: "bobbin", name: "BOBBIN" },
-  { id: "hightemp", name: "High Temperature" }
+  { id: "bobbin", name: "BOBBIN" }
 ];
 // Add new products here. Set fam to a family id above. Each entry appears under its family and is searchable.
 var PRODUCTS = [
   { fam: "bobbin", model: "SB-D02 P6 Con", pn: "SB0D02000131", chem: "Li-SOCl2", cap: "114 Ah",
-    cat: "Industrial", url: "products/SB0D02000131.html" },
-  { fam: "hightemp", model: "FAT D-HR 150 10S PACK", pn: "HLFD15B00002", chem: "Li-SOCl2", cap: "38.0 Ah",
-    cat: "Industrial", url: "products/HLFD15B00002.html" }
+    cat: "Industrial", url: "products/SB0D02000131.html" }
 ];
 
 var OPEN = {};
@@ -141,7 +138,7 @@ function render(){
   }).join('');
   count.textContent = n
     ? total+' of '+PRODUCTS.length+' product'+(PRODUCTS.length===1?'':'s')
-    : FAMILIES.length+' product families · '+PRODUCTS.length+' product'+(PRODUCTS.length===1?'':'s')+' · select a family to see its models';
+    : FAMILIES.length+' product '+(FAMILIES.length===1?'family':'families')+' · '+PRODUCTS.length+' product'+(PRODUCTS.length===1?'':'s')+' · select a family to see its models';
   empty.style.display = (n && !total) ? 'block' : 'none';
 }
 groups.addEventListener('click',function(e){
